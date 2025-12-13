@@ -25,13 +25,13 @@ const currentUser = {
 
 const fellows = [
   currentUser,
-  { id: 'f2', name: 'Maya Chen', school: 'MIT', skills: ['Data Analysis', 'Python'], interests: ['AI/ML', 'Healthcare'], activeProjects: 1, avgRating: 4.8, availability: 'High', experienceLevel: 'Advanced' },
-  { id: 'f3', name: 'Alex Thompson', school: 'Harvard', skills: ['Research', 'Writing'], interests: ['Consumer', 'Retail'], activeProjects: 2, avgRating: 4.4, availability: 'Medium', experienceLevel: 'Intermediate' },
-  { id: 'f4', name: 'Sarah Kim', school: 'Wharton', skills: ['Financial Modeling', 'Strategy'], interests: ['Fintech', 'B2B SaaS'], activeProjects: 0, avgRating: 4.7, availability: 'High', experienceLevel: 'Advanced' },
-  { id: 'f5', name: 'Marcus Johnson', school: 'Chicago Booth', skills: ['Market Research', 'Sourcing'], interests: ['Healthcare', 'Biotech'], activeProjects: 3, avgRating: 4.2, availability: 'Low', experienceLevel: 'Intermediate' },
-  { id: 'f6', name: 'Emily Wang', school: 'Columbia', skills: ['Content Writing', 'Research'], interests: ['Climate Tech', 'Energy'], activeProjects: 1, avgRating: 4.9, availability: 'Medium', experienceLevel: 'Advanced' },
-  { id: 'f7', name: 'David Park', school: 'Berkeley', skills: ['Technical Analysis', 'Python'], interests: ['Deep Tech', 'Space'], activeProjects: 2, avgRating: 4.5, availability: 'Medium', experienceLevel: 'Intermediate' },
-  { id: 'f8', name: 'Olivia Martinez', school: 'Yale', skills: ['Research', 'Communication'], interests: ['EdTech', 'Consumer'], activeProjects: 1, avgRating: 4.3, availability: 'High', experienceLevel: 'New' },
+  { id: 'f2', name: 'Maya Chen', school: 'MIT', skills: ['Data Analysis', 'Python'], interests: ['AI/ML', 'Healthcare'], activeProjects: 1, avgRating: 4.8, availability: 'High', experienceLevel: 'Advanced', raiseHand: true },
+  { id: 'f3', name: 'Alex Thompson', school: 'Harvard', skills: ['Research', 'Writing'], interests: ['Consumer', 'Retail'], activeProjects: 2, avgRating: 4.4, availability: 'Medium', experienceLevel: 'Intermediate', raiseHand: false },
+  { id: 'f4', name: 'Sarah Kim', school: 'Wharton', skills: ['Financial Modeling', 'Strategy'], interests: ['Fintech', 'B2B SaaS'], activeProjects: 0, avgRating: 4.7, availability: 'High', experienceLevel: 'Advanced', raiseHand: true },
+  { id: 'f5', name: 'Marcus Johnson', school: 'Chicago Booth', skills: ['Market Research', 'Sourcing'], interests: ['Healthcare', 'Biotech'], activeProjects: 3, avgRating: 4.2, availability: 'Low', experienceLevel: 'Intermediate', raiseHand: false },
+  { id: 'f6', name: 'Emily Wang', school: 'Columbia', skills: ['Content Writing', 'Research'], interests: ['Climate Tech', 'Energy'], activeProjects: 1, avgRating: 4.9, availability: 'Medium', experienceLevel: 'Advanced', raiseHand: false },
+  { id: 'f7', name: 'David Park', school: 'Berkeley', skills: ['Technical Analysis', 'Python'], interests: ['Deep Tech', 'Space'], activeProjects: 2, avgRating: 4.5, availability: 'Medium', experienceLevel: 'Intermediate', raiseHand: false },
+  { id: 'f8', name: 'Olivia Martinez', school: 'Yale', skills: ['Research', 'Communication'], interests: ['EdTech', 'Consumer'], activeProjects: 1, avgRating: 4.3, availability: 'High', experienceLevel: 'New', raiseHand: true },
 ];
 
 const captains = [
@@ -266,11 +266,82 @@ const learningResources = [
 ];
 
 const learningModules = [
-  { id: 1, name: 'VC Fundamentals', resourceCount: 3, completedCount: 3, status: 'completed' },
-  { id: 2, name: 'The AVG Model', resourceCount: 4, completedCount: 2, status: 'in-progress' },
-  { id: 3, name: 'Customer Personas', resourceCount: 3, completedCount: 0, status: 'locked' },
-  { id: 4, name: 'Products & Funds', resourceCount: 3, completedCount: 0, status: 'locked' },
-  { id: 5, name: 'Sales & Fundraising', resourceCount: 2, completedCount: 0, status: 'locked' },
+  { 
+    id: 1, 
+    name: 'Week 1: VC Fundamentals', 
+    description: 'Understanding the basics of venture capital, how funds work, and the key players in the ecosystem.',
+    resourceCount: 3, 
+    completedCount: 3, 
+    status: 'completed',
+    reflectionPrompts: [
+      'How does the traditional VC fundraising model differ from other investment vehicles you\'re familiar with?',
+      'What role do LPs play in the venture ecosystem, and why is their relationship with GPs important?',
+      'Based on the HBS case, what challenges do first-time fund managers face when raising capital?'
+    ],
+    reflectionSubmitted: true
+  },
+  { 
+    id: 2, 
+    name: 'Week 2: The AVG Model', 
+    description: 'Exploring how Alumni Ventures has differentiated itself through a B2C approach to venture capital.',
+    resourceCount: 4, 
+    completedCount: 2, 
+    status: 'in-progress',
+    reflectionPrompts: [
+      'What are the key differences between AVG\'s fundraising approach and traditional VC?',
+      'Why might individual accredited investors be attracted to the AVG model over other options?',
+      'How does AVG\'s "high-tech high-touch" approach create competitive advantages?'
+    ],
+    reflectionSubmitted: false
+  },
+  { 
+    id: 3, 
+    name: 'Week 3: Customer Personas', 
+    description: 'Deep dive into the Jobs to Be Done framework and understanding LP motivations.',
+    resourceCount: 3, 
+    completedCount: 0, 
+    status: 'locked',
+    reflectionPrompts: [
+      'Which LP persona do you think represents the largest opportunity for AVG and why?',
+      'How would you tailor your pitch differently for a "Pay It Forward" vs "Asset Allocator" persona?',
+      'What emotional and social factors drive investment decisions beyond financial returns?'
+    ],
+    reflectionSubmitted: false
+  },
+  { 
+    id: 4, 
+    name: 'Week 4: Products & Funds', 
+    description: 'Understanding AVG\'s product lineup: Alumni funds, Specialty funds, and Venture Access.',
+    resourceCount: 3, 
+    completedCount: 0, 
+    status: 'locked',
+    reflectionPrompts: [
+      'What are the pros and cons of the Alumni Portfolio Fund structure from an LP perspective?',
+      'How do Specialty Funds address different investor needs compared to Alumni funds?',
+      'Why might the Venture Access Fund appeal to certain investor types?'
+    ],
+    reflectionSubmitted: false
+  },
+  { 
+    id: 5, 
+    name: 'Week 5: Sales & Fundraising', 
+    description: 'The complete AVG sales funnel from lead generation to close.',
+    resourceCount: 2, 
+    completedCount: 0, 
+    status: 'locked',
+    reflectionPrompts: [
+      'How does AVG\'s digital-first approach to lead generation differ from traditional VC networking?',
+      'What metrics would you track to measure funnel effectiveness?',
+      'How can Fellows contribute to the fundraising process during their program?'
+    ],
+    reflectionSubmitted: false
+  },
+];
+
+const messages = [
+  { id: 'm1', from: 'Jen Parker', fromRole: 'captain', to: 'all', subject: 'Welcome to Week 2!', preview: 'Great work completing Week 1. This week we dive into...', date: '2026-01-28', read: false },
+  { id: 'm2', from: 'Marcus Chen', fromRole: 'fellow', to: 'Jordan Rivera', subject: 'Question about market map project', preview: 'Hey! I saw you worked on a similar project...', date: '2026-01-27', read: false },
+  { id: 'm3', from: 'Sarah Mitchell', fromRole: 'captain', to: 'all', subject: 'Office Hours Reminder', preview: 'Don\'t forget our office hours tomorrow at 3pm EST...', date: '2026-01-26', read: true },
 ];
 
 const upcomingEvents = [
@@ -958,23 +1029,35 @@ const styles = `
 // ============================================
 
 const FellowsDashboard = () => {
-  const [userRole, setUserRole] = useState('fellow'); // 'fellow' | 'iteam' | 'captain'
+  const [userRole, setUserRole] = useState('fellow'); // 'fellow' | 'av' | 'captain'
   const [activeView, setActiveView] = useState('dashboard');
   const [showModal, setShowModal] = useState(null);
   const [projectTab, setProjectTab] = useState('my-work');
   const [raiseHand, setRaiseHand] = useState(false);
   const [pipelineView, setPipelineView] = useState('kanban');
+  const [selectedFellow, setSelectedFellow] = useState(null);
+  const [expressedInterest, setExpressedInterest] = useState([]);
+  const [showPasswordModal, setShowPasswordModal] = useState(null);
+  const [passwordInput, setPasswordInput] = useState('');
+  const [passwordError, setPasswordError] = useState('');
+  const [isAuthenticated, setIsAuthenticated] = useState(() => {
+    return localStorage.getItem('av_fellows_auth') === 'true';
+  });
+  
+  const APP_PASSWORD = 'Nextgen2026!';
   
   const fellowNav = [
     { id: 'dashboard', label: 'Dashboard', icon: Home },
     { id: 'my-projects', label: 'My Projects', icon: FolderKanban, badge: 2 },
-    { id: 'available', label: 'Available Work', icon: Target, badge: 3 },
+    { id: 'available', label: 'Available Work', icon: Target, badge: projects.filter(p => p.status === 'open').length },
     { id: 'learning', label: 'Learning', icon: BookOpen },
     { id: 'fellows', label: 'Fellows Directory', icon: Users },
+    { id: 'profile', label: 'My Profile', icon: Settings },
+    { id: 'messages', label: 'Messages', icon: MessageCircle, badge: 2 },
   ];
   
-  const iteamNav = [
-    { id: 'iteam-dashboard', label: 'Dashboard', icon: Home },
+  const avNav = [
+    { id: 'av-dashboard', label: 'Dashboard', icon: Home },
     { id: 'submit-project', label: 'Submit Project', icon: Plus },
     { id: 'my-projects', label: 'My Projects', icon: FolderKanban },
     { id: 'pipeline', label: 'Project Pipeline', icon: ClipboardList },
@@ -984,21 +1067,64 @@ const FellowsDashboard = () => {
   const captainNav = [
     { id: 'captain-dashboard', label: 'Program Overview', icon: BarChart3 },
     { id: 'pipeline', label: 'All Projects', icon: FolderKanban },
+    { id: 'unassigned', label: 'Unassigned', icon: AlertTriangle, badge: projects.filter(p => p.status === 'open').length },
     { id: 'fellows-manage', label: 'Manage Fellows', icon: Users },
     { id: 'workload', label: 'Workload', icon: PieChart },
+    { id: 'learning-admin', label: 'Learning Progress', icon: BookOpen },
     { id: 'events', label: 'Events', icon: Calendar },
     { id: 'admin', label: 'Admin', icon: Settings },
   ];
   
-  const navItems = userRole === 'fellow' ? fellowNav : userRole === 'iteam' ? iteamNav : captainNav;
+  const navItems = userRole === 'fellow' ? fellowNav : userRole === 'av' ? avNav : captainNav;
   
   const getInitials = (name) => name.split(' ').map(n => n[0]).join('');
   
   const handleRoleSwitch = (role) => {
-    setUserRole(role);
-    if (role === 'fellow') setActiveView('dashboard');
-    else if (role === 'iteam') setActiveView('iteam-dashboard');
-    else setActiveView('captain-dashboard');
+    if (role === 'fellow') {
+      setUserRole('fellow');
+      setActiveView('dashboard');
+    } else if (isAuthenticated) {
+      setUserRole(role);
+      setActiveView(role === 'av' ? 'av-dashboard' : 'captain-dashboard');
+    } else {
+      setShowPasswordModal(role);
+      setPasswordInput('');
+      setPasswordError('');
+    }
+  };
+  
+  const verifyPassword = () => {
+    if (passwordInput === APP_PASSWORD) {
+      setIsAuthenticated(true);
+      localStorage.setItem('av_fellows_auth', 'true');
+      setUserRole(showPasswordModal);
+      setActiveView(showPasswordModal === 'av' ? 'av-dashboard' : 'captain-dashboard');
+      setShowPasswordModal(null);
+      setPasswordInput('');
+      setPasswordError('');
+    } else {
+      setPasswordError('Incorrect password');
+    }
+  };
+  
+  const logout = () => {
+    localStorage.removeItem('av_fellows_auth');
+    setIsAuthenticated(false);
+    setUserRole('fellow');
+    setActiveView('dashboard');
+  };
+  
+  const toggleExpressInterest = (projectId) => {
+    setExpressedInterest(prev => 
+      prev.includes(projectId) 
+        ? prev.filter(id => id !== projectId)
+        : [...prev, projectId]
+    );
+  };
+  
+  const viewFellowProfile = (fellow) => {
+    setSelectedFellow(fellow);
+    setActiveView('fellow-profile');
   };
   
   // ============================================
@@ -1348,43 +1474,451 @@ const FellowsDashboard = () => {
     return (
       <>
         <div style={{ marginBottom: 24 }}>
-          <p style={{ color: 'var(--slate-500)' }}>Browse available projects and request to be assigned.</p>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+            <div>
+              <h2 style={{ fontSize: 24, fontWeight: 700, color: 'var(--teal-900)', margin: 0 }}>Available Projects</h2>
+              <p style={{ color: 'var(--slate-500)', marginTop: 4 }}>{openProjects.length} projects looking for Fellows</p>
+            </div>
+            {expressedInterest.length > 0 && (
+              <div style={{ background: 'var(--green-100)', color: 'var(--green-700)', padding: '8px 16px', borderRadius: 8, fontWeight: 600 }}>
+                You've expressed interest in {expressedInterest.length} project{expressedInterest.length > 1 ? 's' : ''}
+              </div>
+            )}
+          </div>
         </div>
         
-        {openProjects.map(project => (
-          <div key={project.id} className="project-card open">
-            <div className="project-header">
-              <div>
-                <div className="project-title">{project.title}</div>
-                <span className="project-type">{project.type}</span>
-              </div>
-              <span className="status-badge open">Open</span>
-            </div>
-            <div className="project-description">{project.description}</div>
-            <div className="project-meta">
-              <div className="project-meta-item"><Clock size={14} /> ~{project.estimatedHours} hrs ({project.effort})</div>
-              <div className="project-meta-item"><Calendar size={14} /> Due {project.dueDate}</div>
-            </div>
-            <div className="project-tags">
-              {project.goodForNew && <span className="tag new-friendly">Good for New Fellows</span>}
-              {!project.goodForNew && <span className="tag experienced">Experienced Fellow</span>}
-              {project.skills?.map(s => <span key={s} className="tag">{s}</span>)}
-            </div>
-            <div className="project-footer">
-              <div className="submitter">
-                <div className="submitter-avatar">{getInitials(project.sponsor)}</div>
-                <div>
-                  <div className="submitter-name">{project.sponsor}</div>
-                  <div className="submitter-team">{project.sponsorTeam}</div>
+        {openProjects.length === 0 ? (
+          <div style={{ textAlign: 'center', padding: 48, color: 'var(--slate-500)' }}>
+            <Target size={48} style={{ marginBottom: 16, opacity: 0.5 }} />
+            <h3>No projects available right now</h3>
+            <p>Check back soon or raise your hand to let Captains know you're ready for work!</p>
+          </div>
+        ) : (
+          openProjects.map(project => {
+            const hasInterest = expressedInterest.includes(project.id);
+            return (
+              <div key={project.id} className="project-card open" style={{ borderLeftColor: hasInterest ? 'var(--green-500)' : undefined }}>
+                <div className="project-header">
+                  <div>
+                    <div className="project-title">{project.title}</div>
+                    <span className="project-type">{project.type}</span>
+                  </div>
+                  <span className="status-badge open">Open</span>
+                </div>
+                <div className="project-description">{project.description}</div>
+                <div className="project-meta">
+                  <div className="project-meta-item"><Calendar size={14} /> Start: {project.assignmentDate || 'ASAP'}</div>
+                  <div className="project-meta-item"><Calendar size={14} /> Due: {project.dueDate}</div>
+                  <div className="project-meta-item"><Clock size={14} /> ~{project.estimatedHours} hrs ({project.effort})</div>
+                </div>
+                <div className="project-tags">
+                  {project.goodForNew && <span className="tag new-friendly">Good for New Fellows</span>}
+                  {!project.goodForNew && <span className="tag experienced">Experienced Fellow</span>}
+                  {project.skills?.map(s => <span key={s} className="tag">{s}</span>)}
+                </div>
+                <div className="project-footer">
+                  <div className="submitter">
+                    <div className="submitter-avatar">{getInitials(project.sponsor)}</div>
+                    <div>
+                      <div className="submitter-name">{project.sponsor}</div>
+                      <div className="submitter-team">{project.sponsorTeam}</div>
+                    </div>
+                  </div>
+                  <div style={{ display: 'flex', gap: 8 }}>
+                    <button className="btn btn-sm btn-secondary" onClick={() => setShowModal('project-detail')}>
+                      <Eye size={14} /> View Details
+                    </button>
+                    <button 
+                      className="btn btn-sm"
+                      onClick={() => toggleExpressInterest(project.id)}
+                      style={{
+                        background: hasInterest ? 'var(--green-600)' : 'var(--green-100)',
+                        color: hasInterest ? 'white' : 'var(--green-700)',
+                        border: `1px solid ${hasInterest ? 'var(--green-600)' : 'var(--green-300)'}`,
+                      }}
+                    >
+                      <Hand size={14} /> {hasInterest ? 'Interest Expressed ✓' : 'Express Interest'}
+                    </button>
+                  </div>
                 </div>
               </div>
-              <div style={{ display: 'flex', gap: 8 }}>
-                <button className="btn btn-sm btn-secondary"><Eye size={14} /> View Request</button>
-                <button className="btn btn-sm btn-success"><Hand size={14} /> Express Interest</button>
+            );
+          })
+        )}
+      </>
+    );
+  };
+  
+  // ============================================
+  // PROFILE VIEW
+  // ============================================
+  
+  const ProfileView = () => {
+    const [isEditing, setIsEditing] = useState(false);
+    const [profile, setProfile] = useState({
+      ...currentUser,
+      bio: 'MBA candidate passionate about early-stage investing and climate tech. Previously worked in management consulting.',
+      linkedIn: 'linkedin.com/in/jordanrivera',
+      interests: ['Climate Tech', 'AI/ML', 'Healthcare'],
+      expertise: ['Market Research', 'Financial Modeling', 'Competitive Analysis'],
+      contactEmail: currentUser.email,
+      phone: '',
+      schoolAffiliations: ['Stanford University', 'Columbia University'],
+    });
+    
+    const interestOptions = ['Climate Tech', 'AI/ML', 'Healthcare', 'Fintech', 'Consumer', 'Enterprise', 'Crypto/Web3', 'EdTech', 'Real Estate', 'Food & Ag'];
+    const expertiseOptions = ['Market Research', 'Financial Modeling', 'Competitive Analysis', 'Data Analysis', 'Python', 'Excel', 'Writing', 'Design', 'Sales', 'Operations'];
+    
+    return (
+      <>
+        {/* Profile Header */}
+        <div className="card" style={{ marginBottom: 24 }}>
+          <div className="card-body" style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+            <div style={{ position: 'relative' }}>
+              <div style={{
+                width: 120, height: 120, borderRadius: '50%',
+                background: 'linear-gradient(135deg, #d4a84b, #f0d080)',
+                display: 'flex', alignItems: 'center', justifyContent: 'center',
+                fontSize: 36, fontWeight: 700, color: 'white'
+              }}>
+                {getInitials(profile.name)}
+              </div>
+              {isEditing && (
+                <button style={{
+                  position: 'absolute', bottom: 0, right: 0,
+                  width: 36, height: 36, borderRadius: '50%',
+                  background: 'var(--teal-700)', border: 'none', color: 'white',
+                  cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center'
+                }}>
+                  <Plus size={18} />
+                </button>
+              )}
+            </div>
+            <div style={{ flex: 1 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+                <div>
+                  <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0 }}>{profile.name}</h2>
+                  <p style={{ color: 'var(--slate-500)', margin: '4px 0' }}>{profile.school} • {profile.location}</p>
+                  <div className="cohort-badge" style={{ display: 'inline-block', marginTop: 8 }}>
+                    <span style={{ background: 'var(--gold-500)', color: 'white', padding: '4px 12px', borderRadius: 4, fontSize: 12, fontWeight: 600 }}>
+                      FELLOWS 2026
+                    </span>
+                  </div>
+                </div>
+                <button className="btn btn-secondary" onClick={() => setIsEditing(!isEditing)}>
+                  <Settings size={16} /> {isEditing ? 'Cancel' : 'Edit Profile'}
+                </button>
               </div>
             </div>
           </div>
-        ))}
+        </div>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+          {/* About Section */}
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title">About</div>
+            </div>
+            <div className="card-body">
+              {isEditing ? (
+                <textarea 
+                  className="form-input form-textarea"
+                  value={profile.bio}
+                  onChange={(e) => setProfile({...profile, bio: e.target.value})}
+                  placeholder="Tell us about yourself, your background, and what you're hoping to learn..."
+                  style={{ minHeight: 120 }}
+                />
+              ) : (
+                <p style={{ color: 'var(--slate-600)', lineHeight: 1.6 }}>{profile.bio}</p>
+              )}
+            </div>
+          </div>
+          
+          {/* Contact Information */}
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title">Contact Information</div>
+            </div>
+            <div className="card-body">
+              <div className="form-group">
+                <label className="form-label">Email</label>
+                <input className="form-input" value={profile.contactEmail} disabled={!isEditing} 
+                  onChange={(e) => setProfile({...profile, contactEmail: e.target.value})} />
+              </div>
+              <div className="form-group">
+                <label className="form-label">LinkedIn</label>
+                <input className="form-input" value={profile.linkedIn} disabled={!isEditing}
+                  placeholder="linkedin.com/in/yourprofile"
+                  onChange={(e) => setProfile({...profile, linkedIn: e.target.value})} />
+              </div>
+              <div className="form-group">
+                <label className="form-label">Phone (optional)</label>
+                <input className="form-input" value={profile.phone} disabled={!isEditing}
+                  placeholder="+1 (555) 123-4567"
+                  onChange={(e) => setProfile({...profile, phone: e.target.value})} />
+              </div>
+            </div>
+          </div>
+          
+          {/* Interests */}
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title">Areas of Interest</div>
+            </div>
+            <div className="card-body">
+              {isEditing ? (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {interestOptions.map(interest => (
+                    <button
+                      key={interest}
+                      onClick={() => {
+                        const newInterests = profile.interests.includes(interest)
+                          ? profile.interests.filter(i => i !== interest)
+                          : [...profile.interests, interest];
+                        setProfile({...profile, interests: newInterests});
+                      }}
+                      style={{
+                        padding: '6px 12px', borderRadius: 20, fontSize: 13, cursor: 'pointer',
+                        background: profile.interests.includes(interest) ? 'var(--gold-500)' : 'var(--slate-100)',
+                        color: profile.interests.includes(interest) ? 'white' : 'var(--slate-600)',
+                        border: 'none'
+                      }}
+                    >
+                      {interest}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {profile.interests.map(interest => (
+                    <span key={interest} className="tag" style={{ background: 'var(--gold-100)', color: 'var(--gold-700)' }}>
+                      {interest}
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+          
+          {/* Expertise */}
+          <div className="card">
+            <div className="card-header">
+              <div className="card-title">Skills & Expertise</div>
+            </div>
+            <div className="card-body">
+              {isEditing ? (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {expertiseOptions.map(skill => (
+                    <button
+                      key={skill}
+                      onClick={() => {
+                        const newExpertise = profile.expertise.includes(skill)
+                          ? profile.expertise.filter(s => s !== skill)
+                          : [...profile.expertise, skill];
+                        setProfile({...profile, expertise: newExpertise});
+                      }}
+                      style={{
+                        padding: '6px 12px', borderRadius: 20, fontSize: 13, cursor: 'pointer',
+                        background: profile.expertise.includes(skill) ? 'var(--teal-700)' : 'var(--slate-100)',
+                        color: profile.expertise.includes(skill) ? 'white' : 'var(--slate-600)',
+                        border: 'none'
+                      }}
+                    >
+                      {skill}
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                  {profile.expertise.map(skill => (
+                    <span key={skill} className="tag">{skill}</span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+        
+        {isEditing && (
+          <div style={{ marginTop: 24, display: 'flex', justifyContent: 'flex-end', gap: 12 }}>
+            <button className="btn btn-secondary" onClick={() => setIsEditing(false)}>Cancel</button>
+            <button className="btn btn-gold" onClick={() => setIsEditing(false)}>Save Profile</button>
+          </div>
+        )}
+      </>
+    );
+  };
+  
+  // ============================================
+  // MESSAGES VIEW
+  // ============================================
+  
+  const MessagesView = () => {
+    const [selectedMessage, setSelectedMessage] = useState(null);
+    const [composing, setComposing] = useState(false);
+    
+    return (
+      <>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+          <div>
+            <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0 }}>Messages</h2>
+            <p style={{ color: 'var(--slate-500)', marginTop: 4 }}>Communicate with Captains and fellow Fellows</p>
+          </div>
+          <button className="btn btn-gold" onClick={() => setComposing(true)}>
+            <Plus size={16} /> New Message
+          </button>
+        </div>
+        
+        <div className="card">
+          <div className="card-body" style={{ padding: 0 }}>
+            {messages.map(msg => (
+              <div 
+                key={msg.id}
+                onClick={() => setSelectedMessage(msg)}
+                style={{
+                  padding: 16,
+                  borderBottom: '1px solid var(--slate-200)',
+                  cursor: 'pointer',
+                  background: !msg.read ? 'var(--blue-50)' : 'white',
+                  display: 'flex', alignItems: 'flex-start', gap: 12
+                }}
+              >
+                <div style={{
+                  width: 40, height: 40, borderRadius: '50%',
+                  background: msg.fromRole === 'captain' ? 'linear-gradient(135deg, #f97316, #ea580c)' : 'linear-gradient(135deg, #d4a84b, #f0d080)',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center',
+                  color: 'white', fontWeight: 600, fontSize: 14
+                }}>
+                  {getInitials(msg.from)}
+                </div>
+                <div style={{ flex: 1 }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <div style={{ fontWeight: !msg.read ? 700 : 500 }}>{msg.from}</div>
+                    <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>{msg.date}</div>
+                  </div>
+                  <div style={{ fontWeight: !msg.read ? 600 : 400, marginTop: 2 }}>{msg.subject}</div>
+                  <div style={{ fontSize: 13, color: 'var(--slate-500)', marginTop: 4 }}>{msg.preview}</div>
+                </div>
+                {!msg.read && <div style={{ width: 8, height: 8, borderRadius: '50%', background: 'var(--blue-500)' }} />}
+              </div>
+            ))}
+          </div>
+        </div>
+        
+        {composing && (
+          <div className="modal-overlay" onClick={() => setComposing(false)}>
+            <div className="modal" style={{ maxWidth: 600 }} onClick={e => e.stopPropagation()}>
+              <div className="modal-header">
+                <div className="modal-title">New Message</div>
+                <button className="modal-close" onClick={() => setComposing(false)}><X size={18} /></button>
+              </div>
+              <div className="modal-body">
+                <div className="form-group">
+                  <label className="form-label">To</label>
+                  <select className="form-input">
+                    <option>Select recipient...</option>
+                    <optgroup label="Captains">
+                      <option>Jen Parker</option>
+                      <option>Sarah Mitchell</option>
+                    </optgroup>
+                    <optgroup label="Fellows">
+                      {fellows.filter(f => f.id !== 'f1').map(f => (
+                        <option key={f.id}>{f.name}</option>
+                      ))}
+                    </optgroup>
+                  </select>
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Subject</label>
+                  <input className="form-input" placeholder="Message subject..." />
+                </div>
+                <div className="form-group">
+                  <label className="form-label">Message</label>
+                  <textarea className="form-input form-textarea" placeholder="Write your message..." style={{ minHeight: 150 }} />
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button className="btn btn-secondary" onClick={() => setComposing(false)}>Cancel</button>
+                <button className="btn btn-gold"><Send size={16} /> Send Message</button>
+              </div>
+            </div>
+          </div>
+        )}
+      </>
+    );
+  };
+  
+  // ============================================
+  // FELLOW PROFILE VIEW (when clicking on a fellow)
+  // ============================================
+  
+  const FellowProfileView = () => {
+    if (!selectedFellow) return null;
+    
+    return (
+      <>
+        <button className="btn btn-ghost" onClick={() => { setSelectedFellow(null); setActiveView('fellows'); }} style={{ marginBottom: 16 }}>
+          ← Back to Directory
+        </button>
+        
+        <div className="card" style={{ marginBottom: 24 }}>
+          <div className="card-body" style={{ display: 'flex', gap: 24, alignItems: 'flex-start' }}>
+            <div style={{
+              width: 120, height: 120, borderRadius: '50%',
+              background: 'linear-gradient(135deg, #d4a84b, #f0d080)',
+              display: 'flex', alignItems: 'center', justifyContent: 'center',
+              fontSize: 36, fontWeight: 700, color: 'white'
+            }}>
+              {getInitials(selectedFellow.name)}
+            </div>
+            <div style={{ flex: 1 }}>
+              <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0 }}>{selectedFellow.name}</h2>
+              <p style={{ color: 'var(--slate-500)', margin: '4px 0' }}>{selectedFellow.school} • {selectedFellow.location || 'Location not set'}</p>
+              <div style={{ display: 'flex', gap: 16, marginTop: 16 }}>
+                <div style={{ textAlign: 'center', padding: '8px 16px', background: 'var(--slate-50)', borderRadius: 8 }}>
+                  <div style={{ fontSize: 20, fontWeight: 700 }}>{selectedFellow.completedProjects}</div>
+                  <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>Projects</div>
+                </div>
+                <div style={{ textAlign: 'center', padding: '8px 16px', background: 'var(--slate-50)', borderRadius: 8 }}>
+                  <div style={{ fontSize: 20, fontWeight: 700 }}>{selectedFellow.avgRating}/5</div>
+                  <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>Avg Rating</div>
+                </div>
+                <div style={{ textAlign: 'center', padding: '8px 16px', background: selectedFellow.availability === 'High' ? 'var(--green-50)' : 'var(--amber-50)', borderRadius: 8 }}>
+                  <div style={{ fontSize: 20, fontWeight: 700, color: selectedFellow.availability === 'High' ? 'var(--green-600)' : 'var(--amber-600)' }}>
+                    {selectedFellow.availability === 'High' ? 'Available' : 'Busy'}
+                  </div>
+                  <div style={{ fontSize: 12, color: 'var(--slate-500)' }}>Status</div>
+                </div>
+              </div>
+            </div>
+            <button className="btn btn-gold" onClick={() => { setComposing && setShowModal('compose-message'); }}>
+              <MessageCircle size={16} /> Send Message
+            </button>
+          </div>
+        </div>
+        
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+          <div className="card">
+            <div className="card-header"><div className="card-title">Skills</div></div>
+            <div className="card-body">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {selectedFellow.skills?.map(skill => (
+                  <span key={skill} className="tag">{skill}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="card">
+            <div className="card-header"><div className="card-title">Interests</div></div>
+            <div className="card-body">
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+                {selectedFellow.interests?.map(interest => (
+                  <span key={interest} className="tag" style={{ background: 'var(--gold-100)', color: 'var(--gold-700)' }}>{interest}</span>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </>
     );
   };
@@ -1746,14 +2280,32 @@ const FellowsDashboard = () => {
   const ManageFellows = () => {
     return (
       <>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 24 }}>
-          <div style={{ color: 'var(--slate-500)' }}>{fellows.length} Fellows in program</div>
-          <button className="btn btn-gold"><Plus size={16} /> Add Fellow</button>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+          <div>
+            <h2 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>Fellows Directory</h2>
+            <div style={{ color: 'var(--slate-500)', marginTop: 4 }}>{fellows.length} Fellows in program</div>
+          </div>
+          {userRole === 'captain' && (
+            <button className="btn btn-gold"><Plus size={16} /> Add Fellow</button>
+          )}
+        </div>
+        
+        {/* Legend */}
+        <div style={{ display: 'flex', gap: 16, marginBottom: 16, fontSize: 13, color: 'var(--slate-500)' }}>
+          <span><span style={{ color: 'var(--green-500)', fontWeight: 600 }}>●</span> Available = has capacity for more projects</span>
+          <span><span style={{ color: 'var(--amber-500)', fontWeight: 600 }}>●</span> Busy = currently at capacity</span>
         </div>
         
         <div className="fellow-grid">
           {fellows.map(fellow => (
-            <div key={fellow.id} className="fellow-card">
+            <div 
+              key={fellow.id} 
+              className="fellow-card"
+              onClick={() => viewFellowProfile(fellow)}
+              style={{ cursor: 'pointer', transition: 'transform 0.2s, box-shadow 0.2s' }}
+              onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-2px)'; e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,0,0,0.1)'; }}
+              onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+            >
               <div className="fellow-header">
                 <div className="fellow-avatar">{getInitials(fellow.name)}</div>
                 <div>
@@ -1767,17 +2319,30 @@ const FellowsDashboard = () => {
                   <div className="fellow-stat-label">Active</div>
                 </div>
                 <div className="fellow-stat">
-                  <div className="fellow-stat-value">{fellow.avgRating}</div>
+                  <div className="fellow-stat-value">{fellow.avgRating}/5</div>
                   <div className="fellow-stat-label">Rating</div>
                 </div>
                 <div className="fellow-stat">
-                  <div className="fellow-stat-value">{fellow.availability.split(' ')[0]}</div>
-                  <div className="fellow-stat-label">Capacity</div>
+                  <div className="fellow-stat-value" style={{ 
+                    color: fellow.availability === 'High' ? 'var(--green-600)' : 'var(--amber-600)'
+                  }}>
+                    {fellow.availability === 'High' ? 'Available' : 'Busy'}
+                  </div>
+                  <div className="fellow-stat-label">Status</div>
                 </div>
               </div>
               <div className="fellow-skills">
                 {fellow.skills?.slice(0, 3).map(s => <span key={s} className="tag">{s}</span>)}
               </div>
+              {fellow.raiseHand && (
+                <div style={{ 
+                  marginTop: 8, padding: '4px 8px', background: 'var(--green-100)', 
+                  color: 'var(--green-700)', borderRadius: 4, fontSize: 12, 
+                  display: 'flex', alignItems: 'center', gap: 4
+                }}>
+                  <Hand size={12} /> Hand Raised - Ready for work
+                </div>
+              )}
             </div>
           ))}
         </div>
@@ -1990,6 +2555,201 @@ const FellowsDashboard = () => {
   };
   
   // ============================================
+  // UNASSIGNED PROJECTS VIEW (Captains)
+  // ============================================
+  
+  const UnassignedProjectsView = () => {
+    const unassignedProjects = projects.filter(p => p.status === 'open' || p.status === 'draft');
+    
+    const getDaysAgo = (date) => {
+      const now = new Date();
+      const submitted = new Date(date || now);
+      const diff = Math.floor((now - submitted) / (1000 * 60 * 60 * 24));
+      return diff;
+    };
+    
+    const getAgingColor = (days) => {
+      if (days <= 3) return 'var(--green-500)';
+      if (days <= 7) return 'var(--amber-500)';
+      return 'var(--red-500)';
+    };
+    
+    return (
+      <>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+          <div>
+            <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0, color: 'var(--red-600)' }}>
+              <AlertTriangle size={24} style={{ marginRight: 8, verticalAlign: 'middle' }} />
+              {unassignedProjects.length} Projects Awaiting Assignment
+            </h2>
+            <p style={{ color: 'var(--slate-500)', marginTop: 4 }}>Projects submitted by AV team members that need Fellows assigned</p>
+          </div>
+        </div>
+        
+        {/* Fellows who raised hand */}
+        <div className="card" style={{ marginBottom: 24, background: 'var(--green-50)', borderColor: 'var(--green-200)' }}>
+          <div className="card-body">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <Hand size={20} style={{ color: 'var(--green-600)' }} />
+              <div>
+                <div style={{ fontWeight: 600, color: 'var(--green-700)' }}>Fellows Ready for Work</div>
+                <div style={{ fontSize: 13, color: 'var(--green-600)' }}>
+                  {fellows.filter(f => f.raiseHand).map(f => f.name).join(', ') || 'No Fellows have raised their hand'}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        {unassignedProjects.map(project => {
+          const daysAgo = getDaysAgo(project.submissionDate);
+          return (
+            <div key={project.id} className="project-card" style={{ borderLeftColor: getAgingColor(daysAgo) }}>
+              <div className="project-header">
+                <div>
+                  <div className="project-title">{project.title}</div>
+                  <span className="project-type">{project.type}</span>
+                </div>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <span style={{ 
+                    fontSize: 12, padding: '4px 8px', borderRadius: 4,
+                    background: getAgingColor(daysAgo), color: 'white'
+                  }}>
+                    {daysAgo === 0 ? 'Today' : `${daysAgo} days ago`}
+                  </span>
+                  <span className={`status-badge ${project.status}`}>{project.status}</span>
+                </div>
+              </div>
+              <div className="project-description">{project.description}</div>
+              <div className="project-meta">
+                <div className="project-meta-item"><Calendar size={14} /> Start: {project.assignmentDate || 'ASAP'}</div>
+                <div className="project-meta-item"><Calendar size={14} /> Due: {project.dueDate}</div>
+                <div className="project-meta-item"><Clock size={14} /> {project.estimatedHours} hrs ({project.effort})</div>
+              </div>
+              <div className="project-footer">
+                <div className="submitter">
+                  <div className="submitter-avatar">{getInitials(project.sponsor)}</div>
+                  <div>
+                    <div className="submitter-name">{project.sponsor}</div>
+                    <div className="submitter-team">{project.sponsorTeam}</div>
+                  </div>
+                </div>
+                <div style={{ display: 'flex', gap: 8 }}>
+                  <select className="form-input" style={{ width: 180 }}>
+                    <option>Assign to Fellow...</option>
+                    {fellows.map(f => (
+                      <option key={f.id}>{f.name} ({f.availability === 'High' ? 'Available' : 'Busy'})</option>
+                    ))}
+                  </select>
+                  <button className="btn btn-sm btn-gold">Assign</button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </>
+    );
+  };
+  
+  // ============================================
+  // LEARNING ADMIN VIEW (Captains)
+  // ============================================
+  
+  const LearningAdminView = () => {
+    return (
+      <>
+        <div style={{ marginBottom: 24 }}>
+          <h2 style={{ fontSize: 24, fontWeight: 700, margin: 0 }}>Learning Progress</h2>
+          <p style={{ color: 'var(--slate-500)', marginTop: 4 }}>Track which Fellows have completed which parts of the curriculum</p>
+        </div>
+        
+        {/* Summary Stats */}
+        <div className="stats-grid" style={{ gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: 24 }}>
+          <div className="stat-card">
+            <div className="stat-value">87%</div>
+            <div className="stat-label">Week 1 Complete</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-value">62%</div>
+            <div className="stat-label">Week 2 Complete</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-value">5</div>
+            <div className="stat-label">Reflections Pending</div>
+          </div>
+          <div className="stat-card">
+            <div className="stat-value">2</div>
+            <div className="stat-label">Behind Schedule</div>
+          </div>
+        </div>
+        
+        {/* Fellow Progress Table */}
+        <div className="card">
+          <div className="card-header">
+            <div className="card-title">Fellow Progress by Module</div>
+          </div>
+          <div className="card-body" style={{ padding: 0 }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse' }}>
+              <thead>
+                <tr style={{ background: 'var(--slate-50)' }}>
+                  <th style={{ padding: 12, textAlign: 'left', borderBottom: '1px solid var(--slate-200)' }}>Fellow</th>
+                  {learningModules.map(m => (
+                    <th key={m.id} style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)', fontSize: 12 }}>
+                      Week {m.id}
+                    </th>
+                  ))}
+                  <th style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>Overall</th>
+                </tr>
+              </thead>
+              <tbody>
+                {fellows.map((fellow, idx) => (
+                  <tr key={fellow.id} style={{ background: idx % 2 === 0 ? 'white' : 'var(--slate-50)' }}>
+                    <td style={{ padding: 12, borderBottom: '1px solid var(--slate-200)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <div style={{
+                          width: 32, height: 32, borderRadius: '50%',
+                          background: 'linear-gradient(135deg, #d4a84b, #f0d080)',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center',
+                          color: 'white', fontWeight: 600, fontSize: 11
+                        }}>{getInitials(fellow.name)}</div>
+                        {fellow.name}
+                      </div>
+                    </td>
+                    <td style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>
+                      <CheckCircle size={18} style={{ color: 'var(--green-500)' }} />
+                    </td>
+                    <td style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>
+                      {idx < 5 ? <CheckCircle size={18} style={{ color: 'var(--green-500)' }} /> : <Circle size={18} style={{ color: 'var(--amber-400)' }} />}
+                    </td>
+                    <td style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>
+                      <Circle size={18} style={{ color: 'var(--slate-300)' }} />
+                    </td>
+                    <td style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>
+                      <Circle size={18} style={{ color: 'var(--slate-300)' }} />
+                    </td>
+                    <td style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>
+                      <Circle size={18} style={{ color: 'var(--slate-300)' }} />
+                    </td>
+                    <td style={{ padding: 12, textAlign: 'center', borderBottom: '1px solid var(--slate-200)' }}>
+                      <div style={{ 
+                        width: 48, height: 24, background: 'var(--slate-200)', borderRadius: 12,
+                        display: 'flex', alignItems: 'center', justifyContent: 'center',
+                        fontSize: 11, fontWeight: 600, margin: '0 auto'
+                      }}>
+                        {idx < 5 ? '40%' : '20%'}
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </>
+    );
+  };
+  
+  // ============================================
   // MODALS
   // ============================================
   
@@ -2113,12 +2873,17 @@ const FellowsDashboard = () => {
       case 'available': return <AvailableWork />;
       case 'learning': return <LearningView />;
       case 'fellows': return <ManageFellows />;
-      case 'iteam-dashboard': return <ITeamDashboard />;
+      case 'profile': return <ProfileView />;
+      case 'messages': return <MessagesView />;
+      case 'fellow-profile': return <FellowProfileView />;
+      case 'av-dashboard': return <ITeamDashboard />;
       case 'submit-project': return <SubmitProjectForm />;
       case 'pipeline': return <ProjectPipeline />;
       case 'captain-dashboard': return <CaptainDashboard />;
+      case 'unassigned': return <UnassignedProjectsView />;
       case 'fellows-manage': return <ManageFellows />;
       case 'workload': return <WorkloadView />;
+      case 'learning-admin': return <LearningAdminView />;
       case 'events': return <CaptainDashboard />;
       case 'admin': return <AdminView />;
       default: return <FellowDashboard />;
@@ -2132,8 +2897,8 @@ const FellowsDashboard = () => {
   
   const getRoleName = () => {
     if (userRole === 'fellow') return 'Fellow';
-    if (userRole === 'iteam') return 'iTeam Sponsor';
-    return 'Captain';
+    if (userRole === 'av') return 'AV Team';
+    return 'Captains';
   };
   
   return (
@@ -2152,12 +2917,6 @@ const FellowsDashboard = () => {
           </div>
           
           <nav className="nav-section">
-            <div className="role-switcher">
-              <button className={`role-option ${userRole === 'fellow' ? 'active' : ''}`} onClick={() => handleRoleSwitch('fellow')}>Fellow</button>
-              <button className={`role-option ${userRole === 'iteam' ? 'active' : ''}`} onClick={() => handleRoleSwitch('iteam')}>iTeam</button>
-              <button className={`role-option ${userRole === 'captain' ? 'active' : ''}`} onClick={() => handleRoleSwitch('captain')}>Captain</button>
-            </div>
-            
             {navItems.map(item => (
               <div key={item.id} className={`nav-item ${activeView === item.id ? 'active' : ''}`} onClick={() => setActiveView(item.id)}>
                 <item.icon size={18} />
@@ -2168,12 +2927,27 @@ const FellowsDashboard = () => {
           </nav>
           
           <div className="sidebar-footer">
+            {/* Role Switcher at Bottom */}
+            <div className="role-switcher" style={{ marginBottom: 16 }}>
+              <button className={`role-option ${userRole === 'fellow' ? 'active' : ''}`} onClick={() => handleRoleSwitch('fellow')}>Fellow</button>
+              <button className={`role-option ${userRole === 'av' ? 'active' : ''}`} onClick={() => handleRoleSwitch('av')}>AV</button>
+              <button className={`role-option ${userRole === 'captain' ? 'active' : ''}`} onClick={() => handleRoleSwitch('captain')}>Captains</button>
+            </div>
+            
             <div className="user-card">
               <div className="user-avatar">{userRole === 'captain' ? 'JP' : getInitials(currentUser.name)}</div>
               <div className="user-info">
                 <div className="user-name">{userRole === 'captain' ? 'Jen Parker' : currentUser.name}</div>
                 <div className="user-role">{getRoleName()}</div>
               </div>
+              {isAuthenticated && userRole !== 'fellow' && (
+                <button onClick={logout} style={{ 
+                  background: 'none', border: 'none', color: 'var(--slate-400)', 
+                  cursor: 'pointer', padding: 4, marginLeft: 'auto' 
+                }} title="Logout">
+                  <X size={16} />
+                </button>
+              )}
             </div>
           </div>
         </aside>
@@ -2196,6 +2970,48 @@ const FellowsDashboard = () => {
         
         {showModal === 'submit-project' && <SubmitProjectModal />}
         {showModal === 'give-feedback' && <GiveFeedbackModal />}
+        
+        {/* Password Modal */}
+        {showPasswordModal && (
+          <div className="modal-overlay" onClick={() => setShowPasswordModal(null)}>
+            <div className="modal" style={{ maxWidth: 400 }} onClick={e => e.stopPropagation()}>
+              <div className="modal-header" style={{ background: 'var(--teal-900)', color: 'white' }}>
+                <div className="modal-title">
+                  {showPasswordModal === 'av' ? 'AV Team Access' : 'Captains Access'}
+                </div>
+                <button className="modal-close" onClick={() => setShowPasswordModal(null)} style={{ color: 'white' }}>
+                  <X size={18} />
+                </button>
+              </div>
+              <div className="modal-body">
+                <p style={{ color: 'var(--slate-600)', marginBottom: 16 }}>
+                  Enter the password to access the {showPasswordModal === 'av' ? 'AV Team' : 'Captains'} dashboard.
+                </p>
+                <div className="form-group">
+                  <label className="form-label">Password</label>
+                  <input 
+                    className="form-input" 
+                    type="password" 
+                    placeholder="Enter password..."
+                    value={passwordInput}
+                    onChange={(e) => setPasswordInput(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && verifyPassword()}
+                    autoFocus
+                  />
+                  {passwordError && (
+                    <div style={{ color: 'var(--red-500)', fontSize: 13, marginTop: 8 }}>
+                      {passwordError}
+                    </div>
+                  )}
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button className="btn btn-secondary" onClick={() => setShowPasswordModal(null)}>Cancel</button>
+                <button className="btn btn-gold" onClick={verifyPassword}>Access Dashboard</button>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </>
   );

@@ -1,106 +1,94 @@
 # AV Fellows Dashboard
 
-A React-based dashboard for managing the Alumni Ventures Fellows Program.
+A full-stack React dashboard for managing the Alumni Ventures Fellows Program.
+
+## Tech Stack
+
+- **Frontend:** React 18 + Vite
+- **Database:** Supabase (PostgreSQL)
+- **AI Assistant:** Claude API (Anthropic)
+- **Email:** SendGrid
+- **Hosting:** Netlify (with serverless functions)
 
 ## Features
 
-- **Three User Roles**: Fellow, iTeam Sponsor, Captain
-- **Project Management**: Submit, track, and complete projects
-- **Learning Curriculum**: 5 modules covering VC fundamentals and the AVG model
-- **Workload Balancing**: Visual tools for Captains to manage Fellow assignments
-- **Admin Mode**: Upload learning content, manage project templates
+- **Three User Roles:** Fellow, AV Team, Captains
+- **Password Protection:** AV and Captains views secured
+- **Project Management:** Submit, assign, track, and complete projects
+- **Learning Curriculum:** 5 modules covering VC fundamentals
+- **AI Assistant:** Claude-powered research and writing help
+- **Email Notifications:** Automated project and feedback alerts
+- **Fellow Profiles:** Editable profiles with skills and interests
+- **Workload Balancing:** Visual tools for Captains
 
-## Quick Start (Local Development)
+## Quick Start
+
+See **[DEPLOYMENT.md](DEPLOYMENT.md)** for full setup instructions.
+
+### Prerequisites
+- Node.js 18+
+- Supabase account
+- Anthropic (Claude) API key
+- SendGrid account
+- Netlify account
+
+### Local Development
 
 ```bash
 # Install dependencies
 npm install
 
-# Start development server
+# Copy environment variables
+cp .env.example .env.local
+# Edit .env.local with your keys
+
+# Start dev server
 npm run dev
-
-# Build for production
-npm run build
 ```
 
-## Deploy to Netlify
+### Deploy to Netlify
 
-### Option 1: Drag & Drop (Easiest)
-
-1. Run `npm install && npm run build` locally
-2. Go to [app.netlify.com/drop](https://app.netlify.com/drop)
-3. Drag the `dist` folder to the upload area
-4. Done! You'll get a live URL immediately
-
-### Option 2: Connect GitHub Repository
-
-1. Push this project to a GitHub repository
-2. Log in to [Netlify](https://app.netlify.com)
-3. Click "Add new site" → "Import an existing project"
-4. Select your GitHub repository
-5. Build settings are auto-detected from `netlify.toml`:
-   - Build command: `npm run build`
-   - Publish directory: `dist`
-6. Click "Deploy site"
-
-### Option 3: Netlify CLI
-
-```bash
-# Install Netlify CLI
-npm install -g netlify-cli
-
-# Login to Netlify
-netlify login
-
-# Deploy (creates new site)
-netlify deploy --prod
-
-# Or link to existing site first
-netlify link
-netlify deploy --prod
-```
+1. Push to GitHub
+2. Connect repo to Netlify
+3. Add environment variables
+4. Deploy!
 
 ## Project Structure
 
 ```
 av-fellows-dashboard/
-├── index.html           # Entry HTML
-├── netlify.toml         # Netlify config
-├── package.json         # Dependencies
-├── vite.config.js       # Vite bundler config
+├── src/
+│   ├── main.jsx              # React entry
+│   ├── FellowsDashboard.jsx  # Main component
+│   └── lib/
+│       ├── supabase.js       # Database client
+│       ├── claude.js         # AI assistant
+│       └── email.js          # Email functions
+├── netlify/
+│   └── functions/
+│       ├── claude.js         # Claude API proxy
+│       └── send-email.js     # SendGrid proxy
+├── supabase/
+│   └── schema.sql            # Database schema
 ├── public/
-│   └── favicon.svg      # Site icon
-└── src/
-    ├── main.jsx         # React entry point
-    └── FellowsDashboard.jsx  # Main component
+│   └── favicon.svg
+├── .env.example              # Environment template
+├── DEPLOYMENT.md             # Full deployment guide
+├── BUILD_NOTES_V2.md         # Feature specifications
+└── netlify.toml              # Netlify config
 ```
 
-## Environment
+## Environment Variables
 
-- Node.js 18+ recommended
-- React 18
-- Vite 4
-- Lucide React for icons
+### Frontend (exposed)
+- `VITE_SUPABASE_URL`
+- `VITE_SUPABASE_ANON_KEY`
+- `VITE_APP_URL`
 
-## User Roles
-
-### Fellow View
-- My Active Projects & My Learning Opportunities
-- Browse available work and express interest
-- Track learning progress through curriculum
-- Fellows Directory
-
-### iTeam Sponsor View
-- Submit project requests
-- Track project pipeline (Kanban view)
-- Give feedback on completed work
-- Browse Fellows
-
-### Captain View
-- Program overview with key metrics
-- Manage all projects and Fellows
-- Workload balancing tools
-- Admin mode for content management
+### Server-side (secret)
+- `CLAUDE_API_KEY`
+- `SENDGRID_API_KEY`
+- `FROM_EMAIL`
 
 ## License
 
